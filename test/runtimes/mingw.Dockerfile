@@ -19,8 +19,8 @@ ENV PATH="/usr/local/go/bin:${PATH}"
 ENV GOPATH=/root/go
 ENV GO111MODULE=on
 
-ADD . ${GOPATH}/src/github.com/otiai10/gosseract
-WORKDIR ${GOPATH}/src/github.com/otiai10/gosseract
+ADD . ${GOPATH}/src/github.com/FlorianArnould/gosseract
+WORKDIR ${GOPATH}/src/github.com/FlorianArnould/gosseract
 
 ENV TESS_LSTM_DISABLED=1
 CMD ["go", "test", "-v", "./..."]
