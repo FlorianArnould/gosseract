@@ -268,3 +268,9 @@ const char* GetDataPath(void) {
     }
     return TessBaseAPIGetDatapath(api);
 }
+
+void FreeText(char* text) {
+    if (text != NULL) {
+        TessDeleteText(text);
+    }
+}

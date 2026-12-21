@@ -359,7 +359,7 @@ func (client *Client) Text() (out string, err error) {
 	text := C.UTF8Text(client.api)
 	if text != nil {
 		out = C.GoString(text)
-		C.TessDeleteText(text)
+		C.FreeText(text)
 	}
 	if client.Trim {
 		out = strings.Trim(out, "\n")
