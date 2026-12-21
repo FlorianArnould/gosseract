@@ -357,8 +357,10 @@ func (client *Client) Text() (out string, err error) {
 		return
 	}
 	text := C.UTF8Text(client.api)
-	out = C.GoString(text)
-	C.free(unsafe.Pointer(text))
+	if text != nil {
+		out = C.GoString(text)
+		C.TessDeleteText(text)
+	}
 	if client.Trim {
 		out = strings.Trim(out, "\n")
 	}
